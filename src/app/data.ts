@@ -226,28 +226,6 @@ export const DATA = {
       GITHUB: "https://github.com/its-ayush543/Languify",
     },
 
-    "Calories Burnt Prediction": {
-      SLUG: "calories-burnt-prediction",
-      LIVE_PREVIEW: "",
-      DESCRIPTION: [
-        "Developed a machine learning model using XGBoost to estimate calories burnt based on user activity data.",
-        "Performed data preprocessing and feature engineering to improve model performance.",
-        "Used Google Colab for model development, experimentation, evaluation, and visualization.",
-        "Built a Streamlit interface to make the prediction model accessible through an interactive application.",
-      ],
-      TECH_STACK: [
-        "Machine Learning",
-        "Data Science",
-        "Python",
-        "XGBoost",
-        "Streamlit",
-        "Pandas",
-        "NumPy",
-      ],
-      IMAGE: null,
-      HIDDEN: false,
-      GITHUB: "https://github.com/its-ayush543/Calories-Burnt-Prediction",
-    },
   },
 
   ALL_PROJECTS: "https://github.com/its-ayush543?tab=repositories",
