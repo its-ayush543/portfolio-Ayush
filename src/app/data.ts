@@ -182,7 +182,7 @@ export const DATA = {
       DESCRIPTION: [
         "Built a Spotify app that reads a user's Liked Songs and turns them into mood-based playlists such as \"3am overthinking club\" or \"gym arc unlocked\", which the user can review, edit and save.",
         "Labels each song with up to 3 of 23 vibes plus energy, mood and language using Groq models (gpt-oss-120b and 20b) guided by Last.fm listener tags, with Gemini and Claude as fallbacks.",
-        "Cut repeat work by labelling every song only once and caching the results in Upstash Redis; sized each AI batch from the rate-limit headers so free-tier requests rarely hit a 429.",
+        "Cut repeat work by labelling every song only once and storing the labels in a shared cache, so returning users skip the AI step; sized each AI batch from the rate-limit headers so free-tier requests rarely hit a 429.",
         "Streamed live analysis progress to the browser from a Node.js route handler, and built a no-login demo that replays a saved 300-song library so anyone can try it without a Spotify account.",
         "Secured Spotify OAuth with httpOnly cookies and automatic token refresh; built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4, deployed on Vercel.",
       ],
@@ -194,7 +194,6 @@ export const DATA = {
         "Spotify Web API",
         "Groq",
         "Last.fm API",
-        "Upstash Redis",
         "Vercel",
       ],
       IMAGE: null,
