@@ -231,77 +231,28 @@ export const DATA = {
   ALL_PROJECTS: "https://github.com/its-ayush543?tab=repositories",
 
   SKILLS: {
-    "API & Testing": [
-      "Manual Testing",
-      "API Testing",
+    "Testing & QA": [
       "System Integration Testing",
       "Regression Testing",
+      "API Testing",
+      "Manual Testing",
       "Test Case Design",
-      "Postman",
-      "Insomnia",
+      "Defect Tracking",
     ],
 
-    Languages: [
-      "JavaScript",
-      "TypeScript",
-      "Python",
-      "Java",
-      "C",
-      "C++",
-      "SQL",
-      "HTML",
-      "CSS",
-    ],
+    "Testing Tools": ["Postman", "Insomnia", "JIRA", "Xray"],
 
-    Frameworks: [
-      "React.js",
-      "Next.js",
-      "Express.js",
-      "React Native",
-      "Expo",
-      "Streamlit",
-    ],
+    Languages: ["Java", "Python", "TypeScript", "JavaScript", "SQL", "C++"],
 
-    "Machine Learning & Data Science": [
-      "PyTorch",
-      "scikit-learn",
-      "XGBoost",
-      "Pandas",
-      "NumPy",
-      "Matplotlib",
-      "FaceNet",
-    ],
+    Databases: ["SQL Server (SSMS)", "PostgreSQL", "Firebase", "Upstash Redis"],
 
-    Libraries: [
-      "React Query",
-      "Tailwind CSS",
-      "ShadCN UI",
-      "Styled Components",
-      "Material UI",
-    ],
+    "Web Development": ["React.js", "Next.js", "Tailwind CSS"],
 
-    "Database & Backend": [
-      "MongoDB",
-      "PostgreSQL",
-      "Firebase",
-      "Supabase",
-      "JWT",
-      "Clerk",
-      "Drizzle ORM",
-    ],
+    "Machine Learning": ["PyTorch", "scikit-learn", "Pandas", "NumPy", "Matplotlib"],
 
-    "Project & Collaboration": ["JIRA", "Xray", "Git", "GitHub"],
+    "AI & APIs": ["Groq", "Gemini API", "Spotify Web API", "Last.fm API"],
 
-    "Cloud & Deployment": ["Google Cloud Platform (GCP)", "Vercel"],
-
-    "Tools & Platforms": [
-      "Visual Studio Code",
-      "Prettier",
-      "Sentry",
-      "Google Colab",
-    ],
-
-    "Package Managers & Build Tools": ["NPM", "PNPM", "Yarn", "Bun", "Vite"],
+    "Tools & Deployment": ["Git", "GitHub", "Vercel"],
   },
 };
 
