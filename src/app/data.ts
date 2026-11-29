@@ -242,11 +242,20 @@ export const DATA = {
 
     "Testing Tools": ["Postman", "Insomnia", "JIRA", "Xray"],
 
-    Languages: ["Java", "Python", "TypeScript", "JavaScript", "SQL", "C++"],
+    Languages: [
+      "Java",
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "C++",
+      "HTML",
+      "CSS",
+    ],
 
-    Databases: ["SQL Server (SSMS)", "PostgreSQL", "Firebase", "Upstash Redis"],
+    Databases: ["SQL Server (SSMS)", "PostgreSQL", "Firebase"],
 
-    "Web Development": ["React.js", "Next.js", "Tailwind CSS"],
+    "Web Development": ["React.js", "Next.js", "React Native", "Tailwind CSS"],
 
     "Machine Learning": ["PyTorch", "scikit-learn", "Pandas", "NumPy", "Matplotlib"],
 
