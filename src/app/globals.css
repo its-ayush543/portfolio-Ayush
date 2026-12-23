@@ -167,3 +167,10 @@
     transform: translateX(0);
   }
 }
+
+/* The theme button animates the new page itself, so switch off the default crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

@@ -147,3 +147,20 @@ test("explanations finish in the right place once scrolled to", async ({
     "1"
   );
 });
+
+test("quick theme clicks always end on the right theme", async ({ page }) => {
+  await page.emulateMedia({
+    colorScheme: "light",
+    reducedMotion: "no-preference",
+  });
+  await page.goto("/");
+  const root = page.locator("html");
+  const toggle = page.getByRole("button", { name: /switch between/i });
+  await toggle.click();
+  await expect(root).toHaveClass(/dark/);
+  await toggle.click();
+  await expect(root).not.toHaveClass(/dark/);
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(root).toHaveClass(/dark/);
+});
