@@ -113,3 +113,40 @@ test("the sticky menu stays readable over other sections", async ({ page }) => {
     .evaluate((header) => getComputedStyle(header).backgroundColor);
   expect(colour).toMatch(/^rgb\(/);
 });
+
+test("project links open the page with animations on, and Back returns", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.getByRole("link", { name: "How I built Unshuffle" }).click();
+  await expect(page).toHaveURL(/projects\/unshuffle$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Unshuffle");
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "I test banking software."
+  );
+});
+
+test("explanations finish in the right place once scrolled to", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const second = page.locator("[data-arrive] .travel").nth(1);
+  await expect(page.locator("[data-arrive]").first()).toHaveAttribute(
+    "data-arrive",
+    "wait"
+  );
+  await second.scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 200);
+  await expect(page.locator("[data-arrive]").first()).toHaveAttribute(
+    "data-arrive",
+    "go"
+  );
+  await expect(page.getByText("Stopped", { exact: true })).toHaveCSS(
+    "opacity",
+    "1"
+  );
+});

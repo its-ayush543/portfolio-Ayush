@@ -1,8 +1,9 @@
 "use client";
 
 import { Check, X } from "lucide-react";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { type Payment, newBank, rupees, submit } from "@/lib/payments";
+import { Arrive } from "./arrive";
 
 const PAYMENT: Payment = {
   key: "double-click",
@@ -31,53 +32,86 @@ export function DoublePay() {
     <div
       role="group"
       aria-labelledby="double-pay"
-      className="grid overflow-hidden rounded-2xl bg-panel lg:grid-cols-2"
+      className="rounded-xl bg-panel p-5 sm:p-8"
     >
-      <div className="p-6 sm:p-10">
-        <h3
-          id="double-pay"
-          className="text-2xl font-bold leading-snug sm:text-3xl"
-        >
-          Someone double-clicks Pay on a {rupees(PAYMENT.paise)} payment
-        </h3>
-        <p className="mt-3 text-soft">
-          The bank should charge them once. Compare the app with that rule and
-          without it.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-2">
+      <h4 id="double-pay" className="text-lg font-medium leading-snug">
+        Someone double-clicks Pay on a {rupees(PAYMENT.paise)} payment
+      </h4>
+
+      <div className="relative mt-5 grid w-full max-w-[21rem] grid-cols-2 rounded-lg bg-line p-1">
+        <span
+          aria-hidden
+          className="slide absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-md bg-ground"
+          style={{ transform: broken ? "translateX(100%)" : "none" }}
+        />
+        {[false, true].map((value) => (
           <button
+            key={String(value)}
             type="button"
-            className="choice min-h-12"
-            aria-pressed={!broken}
-            onClick={() => setBroken(false)}
+            className="relative min-h-11 rounded-md px-2 text-[0.95rem] font-medium"
+            aria-pressed={broken === value}
+            onClick={() => setBroken(value)}
           >
-            With the rule
+            {value ? "Without the rule" : "With the rule"}
           </button>
-          <button
-            type="button"
-            className="choice min-h-12"
-            aria-pressed={broken}
-            onClick={() => setBroken(true)}
-          >
-            Without the rule
-          </button>
-        </div>
+        ))}
       </div>
+
+      <Arrive className="mt-7">
+        <div key={String(broken)} aria-hidden className="text-[0.95rem]">
+          {["First click", "Second click"].map((label, index) => {
+            const stopped = index === 1 && !broken;
+            return (
+              <div
+                key={label}
+                className="grid grid-cols-[5.75rem_1fr_4.5rem] items-center gap-3"
+                style={{ "--i": index } as CSSProperties}
+              >
+                <span className="text-soft">{label}</span>
+                <span className="relative h-11 overflow-x-clip">
+                  <span className="absolute inset-x-0 top-1/2 h-px bg-control" />
+                  {!broken && (
+                    <span className="absolute left-[62%] top-1/2 h-5 w-0.5 -translate-y-1/2 bg-ink" />
+                  )}
+                  <span
+                    className="travel absolute inset-0 flex items-center"
+                    style={{
+                      transform: stopped
+                        ? "translateX(calc(62% - 1.1rem))"
+                        : "translateX(calc(100% - 0.75rem))",
+                    }}
+                  >
+                    <span
+                      className={`size-3 rounded-full ${index === 0 ? "bg-pass" : stopped ? "bg-ink" : "bg-fail"}`}
+                    />
+                  </span>
+                </span>
+                <span className="outcome font-medium">
+                  {stopped ? "Stopped" : `−${rupees(PAYMENT.paise)}`}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </Arrive>
+
       <div
         role="status"
         data-testid="double-pay-result"
-        className={`glide flex flex-col justify-center p-6 sm:p-10 ${passed ? "bg-pass-wash" : "bg-fail-wash"}`}
+        className="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-t border-line pt-6"
       >
-        <p className="display text-4xl sm:text-5xl">
-          Charged {passed ? "once" : "twice"}
-        </p>
-        <p className="mt-3 text-lg tabular-nums">
-          Balance goes from {rupees(START)} to {rupees(left)}
-        </p>
+        <div>
+          <p className="display text-3xl">
+            Charged {passed ? "once" : "twice"}
+          </p>
+          <p className="mt-2 tabular-nums text-soft">
+            Balance goes from {rupees(START)} to {rupees(left)}
+          </p>
+        </div>
         <p
-          className={`mt-6 flex items-start gap-2.5 text-lg font-semibold leading-snug ${passed ? "text-pass" : "text-fail"}`}
+          className={`flex items-center gap-2 font-medium ${passed ? "text-pass" : "text-fail"}`}
         >
-          <Icon aria-hidden className="size-6 shrink-0" strokeWidth={3} />
+          <Icon aria-hidden className="size-5 shrink-0" strokeWidth={2.5} />
           {passed ? "My test passes" : "My test fails and catches the bug"}
         </p>
       </div>

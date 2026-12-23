@@ -339,4 +339,4 @@ export const SKILLS: {
 ];
 
 /** Skills from the CV that no project above demonstrates. */
-export const ALSO = "I also know Java, C++, HTML, CSS and React Native.";
+export const ALSO = "Java, C++, HTML, CSS and React Native";
