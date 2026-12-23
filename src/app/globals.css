@@ -142,11 +142,23 @@
   [data-arrive] .outcome {
     animation: land 260ms calc(780ms + var(--i) * 420ms) ease-out backwards;
   }
-  [data-arrive="wait"] :is(.travel, .outcome) {
+  /* Each test ticks in, a row slightly after the one above. */
+  [data-arrive] .bar {
+    animation: bar 320ms calc(var(--i) * 45ms) cubic-bezier(0.23, 1, 0.32, 1)
+      backwards;
+  }
+  [data-arrive="wait"] :is(.travel, .outcome, .bar) {
     animation-play-state: paused;
   }
   .glide {
     transition: all 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes bar {
+  from {
+    opacity: 0;
+    transform: scaleY(0.4);
   }
 }
 

@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import type { CiRun } from "@/lib/ci";
+import { Arrive } from "./arrive";
 
 /** Counts come from the CI log of the payments-qa-framework repo: 28 tests plus 3 live checks. */
 const LAYERS = [
@@ -39,21 +41,34 @@ export function RunStatus({ run }: { run: CiRun | null }) {
   );
 }
 
-export function TestMap({ run }: { run: CiRun | null }) {
+/** `stacked` keeps each description above its bars, for when the map shares a row. */
+export function TestMap({
+  run,
+  stacked,
+}: {
+  run: CiRun | null;
+  stacked?: boolean;
+}) {
   return (
-    <div>
+    <Arrive>
       <dl className="space-y-7">
-        {LAYERS.map((layer) => (
+        {LAYERS.map((layer, row) => (
           <div
             key={layer.name}
-            className="grid gap-x-8 gap-y-2 md:grid-cols-[8rem_1fr] lg:grid-cols-[8rem_20rem_1fr] lg:items-center"
+            className={`grid gap-x-8 gap-y-2 sm:grid-cols-[7rem_1fr] ${stacked ? "" : "lg:grid-cols-[8rem_20rem_1fr] lg:items-center"}`}
           >
             <dt className="text-xl font-bold">{layer.name}</dt>
-            <dd className="text-soft lg:order-last">{layer.what}</dd>
-            <dd className="flex items-center gap-3 md:col-start-2">
+            <dd className={`text-soft ${stacked ? "" : "lg:order-last"}`}>
+              {layer.what}
+            </dd>
+            <dd className="flex items-center gap-3 sm:col-start-2">
               <span aria-hidden className="flex flex-wrap gap-1">
                 {Array.from({ length: layer.count }, (_, index) => (
-                  <span key={index} className="h-6 w-2.5 rounded-sm bg-pass" />
+                  <span
+                    key={index}
+                    className="bar h-6 w-2.5 rounded-sm bg-pass"
+                    style={{ "--i": index + row * 3 } as CSSProperties}
+                  />
                 ))}
               </span>
               <span className="font-semibold tabular-nums">
@@ -64,6 +79,6 @@ export function TestMap({ run }: { run: CiRun | null }) {
         ))}
       </dl>
       <RunStatus run={run} />
-    </div>
+    </Arrive>
   );
 }

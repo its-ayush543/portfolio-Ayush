@@ -11,7 +11,7 @@ import {
 import { CopyEmail } from "@/components/copy-email";
 import { DoublePay } from "@/components/double-pay";
 import { ExtractionChart } from "@/components/extraction-chart";
-import { RunStatus } from "@/components/test-map";
+import { TestMap } from "@/components/test-map";
 import { latestRun } from "@/lib/ci";
 
 const testing = getProject("payments-qa-framework")!;
@@ -82,9 +82,9 @@ export default async function Page() {
       <section
         id="work"
         aria-labelledby="automation"
-        className="wrap grid items-start gap-x-16 gap-y-10 py-24 lg:grid-cols-[1fr_1.3fr] lg:py-32"
+        className="wrap py-24 lg:py-32"
       >
-        <div>
+        <div className="max-w-[46rem]">
           <h2 id="automation" className="heading">
             I’m turning my manual checks into automated tests
           </h2>
@@ -92,13 +92,15 @@ export default async function Page() {
             28 tests cover a payments service on every code change. Three more
             check my live sites each day.
           </p>
-          <div className="mt-6">
-            <Links project={testing} />
-          </div>
         </div>
-        <div>
+        <div className="mt-14 grid items-start gap-x-16 gap-y-14 lg:grid-cols-2">
+          <div>
+            <TestMap run={run} stacked />
+            <div className="mt-4">
+              <Links project={testing} />
+            </div>
+          </div>
           <DoublePay />
-          <RunStatus run={run} />
         </div>
       </section>
 

@@ -135,16 +135,13 @@ test("explanations finish in the right place once scrolled to", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const second = page.locator("[data-arrive] .travel").nth(1);
-  await expect(page.locator("[data-arrive]").first()).toHaveAttribute(
-    "data-arrive",
-    "wait"
-  );
+  const demo = page
+    .locator("[data-arrive]")
+    .filter({ has: page.locator(".travel") });
+  await expect(demo).toHaveAttribute("data-arrive", "wait");
   await second.scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 200);
-  await expect(page.locator("[data-arrive]").first()).toHaveAttribute(
-    "data-arrive",
-    "go"
-  );
+  await expect(demo).toHaveAttribute("data-arrive", "go");
   await expect(page.getByText("Stopped", { exact: true })).toHaveCSS(
     "opacity",
     "1"
