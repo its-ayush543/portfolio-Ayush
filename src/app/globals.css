@@ -14,7 +14,7 @@
     --control: #858b94;
     --pass: #08724a;
     --fail: #b8301c;
-    /* The one warm colour. It only departs from ink in the dark theme. */
+    /* The one accent colour. It only departs from ink in the dark theme. */
     --accent: #15171a;
     --thumb: #ffffff;
     --series: #2459d3;
@@ -25,19 +25,19 @@
 
   .dark {
     color-scheme: dark;
-    --ground: #282332;
-    --panel: #342e41;
-    --field: #282332;
-    --ink: #f7f3f8;
-    --soft: #c3bacd;
-    --line: #4a4258;
-    --control: #9a8fa7;
-    --pass: #6fe0a8;
-    --fail: #ffa194;
-    --accent: #ffc2a8;
-    --thumb: #675d78;
-    --series: #a9c0ff;
-    --series-2: #b8aec4;
+    --ground: #111416;
+    --panel: #14241d;
+    --field: #111416;
+    --ink: #f0f3f3;
+    --soft: #a7b3ae;
+    --line: #2a3d34;
+    --control: #73837b;
+    --pass: #4fdc9b;
+    --fail: #ff8b78;
+    --accent: #4fdc9b;
+    --thumb: #3d5a4c;
+    --series: #4fdc9b;
+    --series-2: #a3aea9;
   }
 
   html {
