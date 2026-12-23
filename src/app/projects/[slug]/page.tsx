@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECTS, getProject } from "@/app/content";
 import { ExtractionChart } from "@/components/extraction-chart";
 import { PaymentDemo } from "@/components/payment-demo";
-import { ProjectLink } from "@/components/project-link";
 import { TestMap } from "@/components/test-map";
 import { latestRun } from "@/lib/ci";
 
@@ -35,11 +35,11 @@ export default async function ProjectPage({ params }: Props) {
   const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
 
   return (
-    <main id="main" className="wrap pb-24 pt-12 lg:pb-32 lg:pt-24">
-      <h1 className="display max-w-[60rem] text-[clamp(2.6rem,6.4vw,5rem)]">
+    <main id="main" className="wrap pb-24 pt-10 lg:pt-16">
+      <h1 className="display max-w-[60rem] text-[clamp(2.6rem,7vw,6rem)]">
         {project.name}
       </h1>
-      <p className="mt-6 max-w-[40rem] text-xl leading-relaxed text-soft">
+      <p className="mt-6 max-w-[44rem] text-xl leading-normal text-soft lg:text-2xl">
         {project.summary}
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
@@ -55,31 +55,28 @@ export default async function ProjectPage({ params }: Props) {
 
       <div className="mt-16">
         {project.image && (
-          <div className="split">
-            <Image
-              src={project.image.src}
-              alt={project.image.alt}
-              sizes="(min-width: 768px) 42rem, 100vw"
-              placeholder="blur"
-              priority
-              className="w-full max-w-[42rem] rounded-xl border border-line lg:col-start-2"
-              style={{ viewTransitionName: `shot-${project.slug}` }}
-            />
-          </div>
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            sizes="(min-width: 768px) 46rem, 100vw"
+            placeholder="blur"
+            priority
+            className="w-full max-w-[46rem] rounded-2xl border border-line"
+          />
         )}
         {project.evidence === "tests" && (
           <>
-            <div className="rounded-xl bg-panel p-5 sm:p-8">
+            <div className="rounded-2xl bg-panel p-6 sm:p-10">
               <TestMap run={await latestRun()} />
             </div>
-            <section className="split mt-24">
-              <div className="lg:sticky lg:top-28 lg:self-start">
+            <section className="mt-20 grid items-start gap-x-16 gap-y-8 lg:grid-cols-[1fr_minmax(0,40rem)]">
+              <div className="lg:sticky lg:top-28">
                 <h2 className="heading">Try to break it</h2>
-                <p className="mt-3 max-w-[30rem] text-soft">
+                <p className="mt-5 max-w-[30rem] text-xl leading-normal text-soft">
                   Pick a bad payment and see which checks run. Then remove the
                   rules and watch the checks fail.
                 </p>
-                <p className="mt-3 max-w-[30rem] text-soft">
+                <p className="mt-4 max-w-[30rem] text-soft">
                   This copy runs in your browser with made-up accounts. It
                   follows the same rules as the Python service.
                 </p>
@@ -89,39 +86,42 @@ export default async function ProjectPage({ params }: Props) {
           </>
         )}
         {project.evidence === "chart" && (
-          <div className="max-w-[52rem]">
+          <div className="max-w-[56rem]">
             <ExtractionChart />
           </div>
         )}
       </div>
 
-      <div className="mt-24 space-y-16">
+      <div className="mt-20 space-y-14">
         {project.story.map((part) => (
-          <section key={part.heading} className="split gap-y-3">
-            <h2 className="heading">{part.heading}</h2>
-            <div className="max-w-[37rem] space-y-5">
+          <section
+            key={part.heading}
+            className="grid gap-x-16 gap-y-4 lg:grid-cols-[1fr_2fr]"
+          >
+            <h2 className="text-3xl font-bold">{part.heading}</h2>
+            <div className="max-w-[42rem] space-y-5 text-lg">
               {part.body.map((text) => (
                 <p key={text}>{text}</p>
               ))}
             </div>
           </section>
         ))}
-        <section className="split gap-y-3">
-          <h2 className="heading">Built with</h2>
-          <p className="max-w-[37rem]">{project.stack.join(", ")}</p>
+        <section className="grid gap-x-16 gap-y-4 lg:grid-cols-[1fr_2fr]">
+          <h2 className="text-3xl font-bold">Built with</h2>
+          <p className="max-w-[42rem] text-lg">{project.stack.join(", ")}</p>
         </section>
       </div>
 
       <nav
         aria-label="More projects"
-        className="mt-24 flex flex-wrap justify-between gap-x-10 gap-y-2"
+        className="mt-24 flex flex-wrap gap-x-10 gap-y-2 text-xl"
       >
-        <ProjectLink className="link py-2" href={`/projects/${next.slug}`}>
+        <Link className="link py-2" href={`/projects/${next.slug}`}>
           Next: {next.name}
-        </ProjectLink>
-        <ProjectLink className="link py-2" href="/#work">
+        </Link>
+        <Link className="link py-2" href="/#work">
           All projects
-        </ProjectLink>
+        </Link>
       </nav>
     </main>
   );

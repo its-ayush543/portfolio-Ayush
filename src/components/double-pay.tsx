@@ -32,11 +32,11 @@ export function DoublePay() {
     <div
       role="group"
       aria-labelledby="double-pay"
-      className="rounded-xl bg-panel p-5 sm:p-8"
+      className="demo rounded-2xl bg-panel p-5 sm:p-8"
     >
-      <h4 id="double-pay" className="text-lg font-medium leading-snug">
+      <h3 id="double-pay" className="text-lg font-medium leading-snug">
         Someone double-clicks Pay on a {rupees(PAYMENT.paise)} payment
-      </h4>
+      </h3>
 
       <div className="relative mt-5 grid w-full max-w-[21rem] grid-cols-2 rounded-lg bg-line p-1">
         <span

@@ -31,7 +31,7 @@ export function ExtractionChart() {
   const rows = DATA[noise];
 
   return (
-    <div className="rounded-xl bg-panel p-5 sm:p-8">
+    <div className="rounded-2xl bg-panel p-5 sm:p-8">
       <div className="flex flex-wrap gap-x-10 gap-y-4">
         <fieldset>
           <legend className="mb-1.5 text-[0.95rem] font-medium">
@@ -74,7 +74,7 @@ export function ExtractionChart() {
       <div aria-live="polite" className="mt-7 flex flex-wrap gap-x-10 gap-y-3">
         {SERIES.map((series) => (
           <p key={series.id} className="leading-tight">
-            <span className="display block text-3xl tabular-nums">
+            <span className="display block text-4xl tabular-nums sm:text-5xl">
               {percent(rows[series.id][at])}
             </span>
             <span className="mt-1.5 flex items-center gap-2 text-[0.95rem] text-soft">
@@ -135,16 +135,15 @@ export function ExtractionChart() {
             x={x(index)}
             y={H - 8}
             textAnchor="middle"
-            className={`text-[19px] tabular-nums sm:text-[15px] ${at === index ? "fill-ink font-medium" : "fill-soft"}`}
+            className={`text-[19px] tabular-nums sm:text-[15px] ${at === index ? "fill-ink font-bold" : "fill-soft"}`}
           >
             {count(value)}
           </text>
         ))}
         <line
-          className="plot"
-          x1="0"
-          x2="0"
-          style={{ transform: `translateX(${x(at)}px)` }}
+          className="glide"
+          x1={x(at)}
+          x2={x(at)}
           y1={PAD.top}
           y2={H - PAD.bottom}
           stroke="var(--control)"
@@ -152,7 +151,7 @@ export function ExtractionChart() {
         {SERIES.map((series) => (
           <g key={series.id}>
             <path
-              className="plot"
+              className="glide"
               d={`M${rows[series.id].map((value, index) => `${x(index)} ${y(value)}`).join("L")}`}
               style={
                 {
@@ -168,7 +167,7 @@ export function ExtractionChart() {
             {rows[series.id].map((value, index) => (
               <circle
                 key={index}
-                className="plot"
+                className="glide"
                 cx={x(index)}
                 cy={y(value)}
                 r={at === index ? 8 : 5}
@@ -182,7 +181,7 @@ export function ExtractionChart() {
       </svg>
 
       <details className="mt-5">
-        <summary className="cursor-pointer py-2 font-medium">
+        <summary className="cursor-pointer py-2 font-semibold">
           All the numbers
         </summary>
         <div className="overflow-x-auto">

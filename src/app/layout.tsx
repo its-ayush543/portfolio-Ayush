@@ -2,16 +2,16 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
-import { Hanken_Grotesk } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
-import { NavigationSettled } from "@/components/project-link";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const hanken = Hanken_Grotesk({
+const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
   display: "swap",
-  variable: "--font-hanken",
+  variable: "--font-archivo",
 });
 
 const title = "Ayush, Junior Analyst testing banking software";
@@ -32,7 +32,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={hanken.variable} suppressHydrationWarning>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <body>
         <ThemeProvider
           attribute="class"
@@ -40,7 +40,6 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <NavigationSettled />
           <SiteHeader />
           {children}
           <SiteFooter />

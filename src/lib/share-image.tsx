@@ -7,7 +7,7 @@ async function headingFont() {
   try {
     const css = await (
       await fetch(
-        "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500",
+        "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,750",
         { signal: AbortSignal.timeout(5000) }
       )
     ).text();
@@ -16,7 +16,7 @@ async function headingFont() {
     const data = await (
       await fetch(url, { signal: AbortSignal.timeout(5000) })
     ).arrayBuffer();
-    return [{ name: "Hanken Grotesk", data, weight: 500 as const }];
+    return [{ name: "Archivo", data, weight: 700 as const }];
   } catch {
     return undefined;
   }
@@ -35,8 +35,8 @@ export async function shareImage(
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#ffffff",
-        color: "#15171a",
+        background: "#111416",
+        color: "#f0f3f3",
       }}
     >
       <div
@@ -46,14 +46,14 @@ export async function shareImage(
           padding: "64px 72px 0",
         }}
       >
-        <div style={{ fontSize: 38, display: "flex", color: "#5d636b" }}>
+        <div style={{ fontSize: 38, display: "flex", color: "#a7b0b5" }}>
           {intro}
         </div>
         <div
           style={{
-            fontSize: 92,
+            fontSize: 88,
             lineHeight: 1.05,
-            letterSpacing: -3,
+            letterSpacing: -2,
             marginTop: 40,
             display: "flex",
             flexDirection: "column",
@@ -68,7 +68,8 @@ export async function shareImage(
         style={{
           display: "flex",
           alignItems: "center",
-          padding: "0 72px 64px",
+          background: "#14352a",
+          padding: "36px 72px",
           fontSize: 38,
         }}
       >
@@ -76,8 +77,8 @@ export async function shareImage(
           <path
             d="M4 17l8 8L28 8"
             fill="none"
-            stroke="#08724a"
-            strokeWidth="4"
+            stroke="#4fdc9b"
+            strokeWidth="5"
           />
         </svg>
         <span style={{ marginLeft: 24 }}>{result}</span>

@@ -28,7 +28,7 @@ export function RunStatus({ run }: { run: CiRun | null }) {
   if (!run) return null;
   return (
     <p className="mt-6">
-      <span className={`font-medium ${run.passed ? "text-pass" : "text-fail"}`}>
+      <span className={`font-bold ${run.passed ? "text-pass" : "text-fail"}`}>
         {run.passed ? "Latest run passed" : "Latest run failed"}
       </span>{" "}
       on {run.date}.{" "}
@@ -42,21 +42,23 @@ export function RunStatus({ run }: { run: CiRun | null }) {
 export function TestMap({ run }: { run: CiRun | null }) {
   return (
     <div>
-      <dl className="space-y-6">
+      <dl className="space-y-7">
         {LAYERS.map((layer) => (
           <div
             key={layer.name}
             className="grid gap-x-8 gap-y-2 md:grid-cols-[8rem_1fr] lg:grid-cols-[8rem_20rem_1fr] lg:items-center"
           >
-            <dt className="font-medium">{layer.name}</dt>
+            <dt className="text-xl font-bold">{layer.name}</dt>
             <dd className="text-soft lg:order-last">{layer.what}</dd>
             <dd className="flex items-center gap-3 md:col-start-2">
               <span aria-hidden className="flex flex-wrap gap-1">
                 {Array.from({ length: layer.count }, (_, index) => (
-                  <span key={index} className="h-5 w-1.5 rounded-sm bg-pass" />
+                  <span key={index} className="h-6 w-2.5 rounded-sm bg-pass" />
                 ))}
               </span>
-              <span className="tabular-nums">{layer.count} tests</span>
+              <span className="font-semibold tabular-nums">
+                {layer.count} tests
+              </span>
             </dd>
           </div>
         ))}

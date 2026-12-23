@@ -131,7 +131,10 @@ export function PaymentDemo() {
     : `All ${result.checks.length} checks passed`;
 
   return (
-    <section aria-label="Payment form demo" className="rounded-xl bg-panel">
+    <section
+      aria-label="Payment form demo"
+      className="overflow-hidden rounded-2xl bg-panel shadow-[0_1px_2px_rgb(0_0_0/0.08),0_24px_60px_-28px_rgb(0_0_0/0.35)]"
+    >
       <div className="p-5 sm:p-7">
         <div
           role="group"
@@ -206,14 +209,14 @@ export function PaymentDemo() {
 
       <div
         data-testid="result"
-        className="mx-5 border-y border-line py-6 sm:mx-7 lg:min-h-[15.5rem]"
+        className={`glide px-5 py-5 sm:px-7 lg:min-h-[15.5rem] ${failed ? "bg-fail-wash" : "bg-pass-wash"}`}
       >
         <div
           role="status"
           className="flex flex-wrap items-baseline justify-between gap-x-6"
         >
-          <p className="text-lg font-medium">{headline}</p>
-          <p className={`font-medium ${failed ? "text-fail" : "text-pass"}`}>
+          <p className="text-xl font-bold">{headline}</p>
+          <p className={`font-semibold ${failed ? "text-fail" : "text-pass"}`}>
             {tally}
           </p>
         </div>
@@ -229,13 +232,13 @@ export function PaymentDemo() {
                 <Tick
                   aria-hidden
                   className="mt-0.5 size-5 shrink-0 text-pass"
-                  strokeWidth={2.5}
+                  strokeWidth={3}
                 />
               ) : (
                 <X
                   aria-hidden
                   className="mt-0.5 size-5 shrink-0 text-fail"
-                  strokeWidth={2.5}
+                  strokeWidth={3}
                 />
               )}
               <span>
@@ -267,7 +270,7 @@ export function PaymentDemo() {
           className="relative h-7 w-12 shrink-0 rounded-full bg-control outline-offset-2 outline-series transition-colors after:absolute after:left-1 after:top-1 after:size-5 after:rounded-full after:bg-panel after:transition-transform peer-checked:bg-fail peer-checked:after:translate-x-5 peer-focus-visible:outline peer-focus-visible:outline-[3px]"
         />
         <span className="leading-snug">
-          <span className="font-medium">Remove the payment rules</span>
+          <span className="font-semibold">Remove the payment rules</span>
           <span className="block text-[0.95rem] text-soft">
             Watch the tests catch the bugs
           </span>
