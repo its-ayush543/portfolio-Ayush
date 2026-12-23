@@ -11,6 +11,8 @@ export default {
         field: "var(--field)",
         ink: "var(--ink)",
         soft: "var(--soft)",
+        accent: "var(--accent)",
+        thumb: "var(--thumb)",
         line: "var(--line)",
         control: "var(--control)",
         pass: "var(--pass)",

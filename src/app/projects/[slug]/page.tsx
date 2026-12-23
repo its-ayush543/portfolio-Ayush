@@ -55,15 +55,17 @@ export default async function ProjectPage({ params }: Props) {
 
       <div className="mt-16">
         {project.image && (
-          <Image
-            src={project.image.src}
-            alt={project.image.alt}
-            sizes="(min-width: 1216px) 1152px, 100vw"
-            placeholder="blur"
-            priority
-            className="w-full rounded-xl border border-line"
-            style={{ viewTransitionName: `shot-${project.slug}` }}
-          />
+          <div className="split">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              sizes="(min-width: 768px) 42rem, 100vw"
+              placeholder="blur"
+              priority
+              className="w-full max-w-[42rem] rounded-xl border border-line lg:col-start-2"
+              style={{ viewTransitionName: `shot-${project.slug}` }}
+            />
+          </div>
         )}
         {project.evidence === "tests" && (
           <>

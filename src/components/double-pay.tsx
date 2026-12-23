@@ -41,7 +41,7 @@ export function DoublePay() {
       <div className="relative mt-5 grid w-full max-w-[21rem] grid-cols-2 rounded-lg bg-line p-1">
         <span
           aria-hidden
-          className="slide absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-md bg-ground"
+          className="slide absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-md bg-thumb"
           style={{ transform: broken ? "translateX(100%)" : "none" }}
         />
         {[false, true].map((value) => (

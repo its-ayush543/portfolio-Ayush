@@ -60,16 +60,16 @@ function Shot({ project }: { project: Project }) {
   return (
     <ProjectLink
       href={`/projects/${project.slug}`}
-      className="block"
+      className="block max-w-[31rem] self-start"
       tabIndex={-1}
       aria-hidden
     >
       <Image
         src={project.image!.src}
         alt=""
-        sizes="(min-width: 1024px) 50rem, 100vw"
+        sizes="(min-width: 640px) 31rem, 100vw"
         placeholder="blur"
-        className="uncover w-full rounded-xl border border-line"
+        className="uncover max-h-[17.5rem] w-full rounded-xl border border-line object-cover object-top"
         style={{ viewTransitionName: `shot-${project.slug}` }}
       />
     </ProjectLink>
@@ -110,7 +110,10 @@ export default async function Page() {
       <section className="wrap pb-28 pt-16 sm:pt-24 lg:pb-40 lg:pt-32">
         <h1 className="display text-[clamp(2.6rem,7.2vw,5.75rem)]">
           {SENTENCES.map((sentence, line) => (
-            <span key={sentence} className="block">
+            <span
+              key={sentence}
+              className={`block ${line ? "text-accent" : ""}`}
+            >
               {sentence.split(" ").map((word, index) => (
                 <span key={index}>
                   <span className="word" style={delay(line * FIRST + index)}>
@@ -160,7 +163,7 @@ export default async function Page() {
       </section>
 
       <Section id="work" title="Work">
-        <div className="space-y-24 lg:space-y-36">
+        <div className="space-y-24 lg:space-y-28">
           <Work
             project={testing}
             title="Turning my manual checks into automated tests"

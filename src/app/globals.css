@@ -14,6 +14,9 @@
     --control: #858b94;
     --pass: #08724a;
     --fail: #b8301c;
+    /* The one warm colour. It only departs from ink in the dark theme. */
+    --accent: #15171a;
+    --thumb: #ffffff;
     --series: #2459d3;
     --series-2: #6d737c;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -22,17 +25,19 @@
 
   .dark {
     color-scheme: dark;
-    --ground: #0f1012;
-    --panel: #191b1e;
-    --field: #0f1012;
-    --ink: #eef0f2;
-    --soft: #a0a6ae;
-    --line: #2a2d32;
-    --control: #717780;
-    --pass: #4fdc9b;
-    --fail: #ff8b78;
-    --series: #7da5ff;
-    --series-2: #989ea7;
+    --ground: #282332;
+    --panel: #342e41;
+    --field: #282332;
+    --ink: #f7f3f8;
+    --soft: #c3bacd;
+    --line: #4a4258;
+    --control: #9a8fa7;
+    --pass: #6fe0a8;
+    --fail: #ffa194;
+    --accent: #ffc2a8;
+    --thumb: #675d78;
+    --series: #a9c0ff;
+    --series-2: #b8aec4;
   }
 
   html {
@@ -110,7 +115,7 @@
   }
 
   .btn {
-    @apply min-h-12 bg-ink px-5 text-ground hover:opacity-85;
+    @apply min-h-12 bg-accent px-5 text-ground hover:opacity-85;
   }
 
   .btn-quiet {
