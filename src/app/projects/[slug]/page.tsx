@@ -1,96 +1,111 @@
-import { DATA, getProjectData } from "@/app/data";
-import { ArrowUpRight } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PROJECTS, getProject } from "@/app/content";
+import { ExtractionChart } from "@/components/extraction-chart";
+import { TestMap } from "@/components/test-map";
+import { latestRun } from "@/lib/ci";
 
-type PageProps = {
+interface Props {
   params: Promise<{ slug: string }>;
-};
+}
 
-export default async function Page({ params }: PageProps) {
-  const resolvedParams = await params;
-  const project = getProjectData(resolvedParams.slug);
+export const dynamicParams = false;
 
-  if (!project) {
-    notFound();
-  }
+export function generateStaticParams() {
+  return PROJECTS.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = getProject((await params).slug);
+  if (!project) return {};
+  return {
+    title: project.name,
+    description: project.summary,
+    openGraph: { title: project.name, description: project.summary },
+  };
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const project = getProject((await params).slug);
+  if (!project) notFound();
+
+  const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
 
   return (
-    <section className="pt-12 flex flex-col text-base font-normal text-primary/90">
-      <div className="size-full border-l border-muted-foreground pl-4 transition-all duration-300 hover:border-primary">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-          <h1 className="text-xl">{project[0]}</h1>
-
-          <p className="flex items-center gap-2 text-sm">
-            {project[1].LIVE_PREVIEW && (
-              <a
-                className="flex items-center gap-1"
-                href={project[1].LIVE_PREVIEW}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                live preview <ArrowUpRight size={18} />
-              </a>
-            )}
-            {project[1].GITHUB && (
-              <a
-                className="flex items-center gap-1"
-                href={project[1].GITHUB}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                github <ArrowUpRight size={18} />
-              </a>
-            )}
-          </p>
-        </div>
-
-        {project[1].IMAGE && (
-          <Image
-            src={project[1].IMAGE}
-            alt={project[0]}
-            className="py-4"
-            width={800}
-            height={500}
-          />
+    <main id="main" className="wrap pb-24 pt-10 lg:pt-16">
+      <h1 className="display max-w-[60rem] text-[clamp(2.6rem,7vw,6rem)]">
+        {project.name}
+      </h1>
+      <p className="mt-6 max-w-[44rem] text-xl leading-normal text-soft lg:text-2xl">
+        {project.summary}
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        {project.live && (
+          <a className="btn" href={project.live.href}>
+            {project.live.label}
+          </a>
         )}
-
-        <div className="grid sm:grid-cols-3 gap-4 items-start">
-          <ul className="list-disc pl-3 text-sm text-muted-foreground text-justify sm:col-span-2">
-            {project[1].DESCRIPTION.map((desc, index) => (
-              <li key={index}>
-                <span>{desc}</span>
-              </li>
-            ))}
-          </ul>
-
-          <ul className="flex flex-wrap items-center justify-end gap-2 pl-3">
-            {project[1].TECH_STACK.map((tech, index) => (
-              <span
-                key={index}
-                className="text-xs bg-primary/10 px-2 py-1 rounded"
-              >
-                {tech}
-              </span>
-            ))}
-          </ul>
-        </div>
-
-        {project[1].NOTE && (
-          <p className="mt-4 text-sm text-primary/60">{project[1].NOTE}</p>
-        )}
-      </div>
-
-      <div className="mt-8 flex justify-center">
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 text-sm text-muted-foreground"
-          href={DATA.ALL_PROJECTS}
-        >
-          View all projects
+        <a className={project.live ? "btn-quiet" : "btn"} href={project.github}>
+          View the code
         </a>
       </div>
-    </section>
+
+      <div className="mt-16">
+        {project.image && (
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            sizes="(min-width: 1344px) 1248px, 100vw"
+            placeholder="blur"
+            priority
+            className="w-full rounded-2xl"
+          />
+        )}
+        {project.evidence === "tests" && (
+          <div className="rounded-2xl bg-panel p-6 sm:p-10">
+            <TestMap run={await latestRun()} />
+          </div>
+        )}
+        {project.evidence === "chart" && (
+          <div className="max-w-[56rem]">
+            <ExtractionChart />
+          </div>
+        )}
+      </div>
+
+      <div className="mt-20 space-y-14">
+        {project.story.map((part) => (
+          <section
+            key={part.heading}
+            className="grid gap-x-16 gap-y-4 lg:grid-cols-[1fr_2fr]"
+          >
+            <h2 className="text-3xl font-bold">{part.heading}</h2>
+            <div className="max-w-[42rem] space-y-5 text-lg">
+              {part.body.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+          </section>
+        ))}
+        <section className="grid gap-x-16 gap-y-4 lg:grid-cols-[1fr_2fr]">
+          <h2 className="text-3xl font-bold">Built with</h2>
+          <p className="max-w-[42rem] text-lg">{project.stack.join(", ")}</p>
+        </section>
+      </div>
+
+      <nav
+        aria-label="More projects"
+        className="mt-24 flex flex-wrap gap-x-10 gap-y-2 text-xl"
+      >
+        <Link className="link py-2" href={`/projects/${next.slug}`}>
+          Next: {next.name}
+        </Link>
+        <Link className="link py-2" href="/#work">
+          All projects
+        </Link>
+      </nav>
+    </main>
   );
 }

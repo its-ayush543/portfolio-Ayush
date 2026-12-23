@@ -1,26 +1,13 @@
-import { DATA } from "@/app/data";
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { PROJECTS } from "@/app/content";
+import { SITE_URL } from "@/lib/site";
 
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoute: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-  ];
-
-  const projectRoutes: MetadataRoute.Sitemap = Object.values(DATA.PROJECTS).map(
-    (project) => ({
-      url: `${baseUrl}/projects/${project.SLUG}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: `${SITE_URL}/`, priority: 1 },
+    ...PROJECTS.map((project) => ({
+      url: `${SITE_URL}/projects/${project.slug}`,
       priority: 0.8,
-    })
-  );
-
-  return [...staticRoute, ...projectRoutes];
+    })),
+  ];
 }

@@ -1,109 +1,35 @@
-# Portfolio
+# Ayush's portfolio
 
-[🔗 Live Preview](https://ayush-devx.vercel.app/)
+**Live:** <https://ayush-devx.vercel.app>
 
+The homepage opens with a small payment form that visitors can try to break. Its rules and checks follow my [payments-qa-framework](https://github.com/its-ayush543/payments-qa-framework) repo. Switching the rules off shows the checks failing.
 
-Welcome to my personal portfolio repository! This project showcases my work, skills, and experience through a modern, responsive, and dynamic web application built with Next.js and Tailwind CSS.
+Built with Next.js, TypeScript and Tailwind CSS. Tested with Playwright and axe.
 
-## 🚀 Tech Stack
+## Run it
 
-- **Framework**: Next.js
-- **Language**: TypeScript
-- **UI Components**: shadcn
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Code Formatting**: Prettier
-- **Deployment**: Vercel
-- **Linting**: ESLint
-
-## 📁 Project Structure
-
-```ts
-.
-├── .env.sample                 # Sample environment variables
-├── .gitignore                  # Git ignored files and directories
-├── .prettierignore             # Files ignored by Prettier
-├── .prettierrc                 # Prettier configuration
-├── README.md                   # Project documentation
-├── components.json             # Component metadata for shadcn
-├── eslint.config.mjs           # ESLint configuration
-├── next-env.d.ts               # TypeScript definitions for Next.js
-├── next.config.ts              # Next.js custom configuration
-├── package.json                # Project metadata and dependencies
-├── postcss.config.mjs          # PostCSS plugins configuration
-├── public
-│   └── robots.txt              # SEO configuration for search engine crawlers
-├── src                         # Source code directory
-│   ├── app                     # Application routes and layout
-│   │   ├── data.ts             # Data used across the app (e.g., projects list)
-│   │   ├── favicon.ico         # Favicon icon
-│   │   ├── globals.css         # Global CSS styles
-│   │   ├── layout.tsx          # Root layout wrapper
-│   │   ├── not-found.tsx       # Custom 404 Not Found page
-│   │   ├── opengraph-image.png    # Image used for Open Graph meta tags
-│   │   ├── page.tsx            # Home page component
-│   │   ├── projects            # Dynamic project pages
-│   │   │   └── [slug]          # Route for individual project page
-│   │   │       ├── layout.tsx     # Layout for individual project
-│   │   │       └── page.tsx       # Project detail page
-│   │   └── sitemap.ts          # Generates sitemap for SEO
-│   ├── assets                  # Static image assets
-│   ├── components              # Reusable and modular UI components
-│   │   ├── navbar              # Components related to navigation bar
-│   │   ├── sections            # Sections for main pages (about, projects, etc.)
-│   │   └── ui                  # Base UI components
-│   └── lib                     # Utility and helper functions
-├── tailwind.config.ts          # Tailwind CSS configuration
-└── tsconfig.json               # TypeScript compiler options
+```bash
+npm install
+npm run dev
 ```
 
-## 🌟 Features
+## Test it
 
-- **Dynamic Project Pages**: Uses Next.js dynamic routing for individual project pages.
-- **Responsive Design**: Optimized for all screen sizes using Tailwind CSS.
-- **Smooth Animations**: Framer Motion provides fluid animations for a better user experience.
-- **Modular Components**: Organized UI components with shadcn for better maintainability.
-- **SEO Optimized**: Implements best practices for SEO and performance.
+```bash
+npx playwright install chromium
+npm run build
+npm test
+```
 
-## 📦 Installation & Setup
+The tests run on desktop and phone sizes. They cover the payment demo, links, share images, the sitemap and accessibility in light and dark themes.
 
-1. Clone the repository:
+## Where things are
 
-   ```sh
-   git clone https://github.com/its-ayush543/portfolio-Ayush.git
-   cd portfolio-Ayush
-   ```
-
-2. Install dependencies:
-
-   ```sh
-   yarn
-   ```
-
-3. Run the development server:
-
-   ```sh
-   yarn dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## 📌 Deployment
-
-This portfolio can be easily deployed using **Vercel**.
-
-To deploy on Vercel:
-
-1. Install Vercel CLI:
-   ```sh
-   npm install -g vercel
-   ```
-2. Run:
-   ```sh
-   vercel
-   ```
-3. Follow the CLI instructions to deploy!
-
----
-
-Feel free to reach out if you have any questions or suggestions. 🚀
+| Path                  | What it holds                                |
+| --------------------- | -------------------------------------------- |
+| `src/app/data.ts`     | Name, CV and contact links                   |
+| `src/app/content.ts`  | Projects, experience and skills              |
+| `src/lib/payments.ts` | Rules and checks behind the payment demo     |
+| `src/lib/ci.ts`       | Latest test run, read from GitHub every hour |
+| `src/components/`     | Payment demo, chart and shared parts         |
+| `tests/`              | Playwright tests                             |

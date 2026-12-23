@@ -1,0 +1,94 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const pages = [
+  "/",
+  "/projects/payments-qa-framework",
+  "/projects/unshuffle",
+  "/projects/model-extraction-attack",
+  "/projects/interview-edge",
+  "/projects/languify",
+];
+
+for (const path of pages) {
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`${path} is accessible and fits the screen in ${colorScheme}`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto(path);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(
+        violations.map((v) => [v.id, v.nodes.map((n) => n.target).slice(0, 4)])
+      ).toEqual([]);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - innerWidth
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+}
+
+test("every internal link and anchor works", async ({ page, request }) => {
+  const seen = new Set<string>();
+  for (const path of pages) {
+    await page.goto(path);
+    const hrefs = await page
+      .locator('a[href^="/"]')
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href")!));
+    hrefs.forEach((href) => seen.add(href));
+  }
+  for (const href of seen) {
+    const res = await request.get(href);
+    expect(res.status(), href).toBe(200);
+    const id = href.split("#")[1];
+    if (id) expect(await res.text(), href).toContain(`id="${id}"`);
+  }
+});
+
+test("sitemap, robots and share image use the real address", async ({
+  page,
+  request,
+}) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).not.toContain("undefined");
+  expect(sitemap.match(/<loc>https?:\/\//g)).toHaveLength(pages.length);
+  expect(await (await request.get("/robots.txt")).text()).toMatch(
+    /Sitemap: https?:\/\/.+\/sitemap\.xml/
+  );
+
+  for (const path of pages) {
+    await page.goto(path);
+    const image = page.locator('meta[property="og:image"]');
+    await expect(image).toHaveCount(1);
+    const url = new URL((await image.getAttribute("content"))!);
+    const res = await request.get(url.pathname + url.search);
+    expect(res.headers()["content-type"], path).toBe("image/png");
+  }
+});
+
+test("theme choice survives a reload", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await page.getByRole("button", { name: /switch between/i }).click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+});
+
+test("the extraction chart answers to its controls", async ({ page }) => {
+  await page.goto("/projects/model-extraction-attack");
+  await expect(page.getByText("91.0%").first()).toBeVisible();
+  await page.getByRole("button", { name: "20%" }).click();
+  await expect(page.getByText("81.0%").first()).toBeVisible();
+  await page.getByRole("button", { name: "3,000" }).click();
+  await expect(page.getByText("99.3%").first()).toBeVisible();
+});
+
+test("unknown pages return a helpful 404", async ({ page }) => {
+  const res = await page.goto("/projects/nope");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "This page doesn’t exist"
+  );
+});

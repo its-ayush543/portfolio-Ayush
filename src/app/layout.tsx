@@ -2,72 +2,48 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
-import { Outfit } from "next/font/google";
+import { Archivo } from "next/font/google";
+import { SiteFooter, SiteHeader } from "@/components/chrome";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const outfit = Outfit({
-  subsets: ["latin"],
+const archivo = Archivo({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
   display: "swap",
-  variable: "--font-outfit",
+  variable: "--font-archivo",
 });
 
+const title = "Ayush, Junior Analyst testing banking software";
+const description =
+  "Ayush tests banking integrations at FNZ, builds automated tests with Python and Playwright, and makes web apps. Try to break the payment form.";
+
 export const metadata: Metadata = {
-  title: "Ayush | Junior Analyst & Developer",
-  description:
-    "Junior Analyst focused on API testing and system validation for fintech platforms, with full-stack (Next.js, TypeScript) and machine learning experience.",
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
-  },
-  openGraph: {
-    title: "Ayush | Junior Analyst & Developer",
-    description:
-      "Junior Analyst focused on API testing and system validation for fintech platforms, with full-stack (Next.js, TypeScript) and machine learning experience.",
-    url: "https://ayush-devx.vercel.app/",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
-  authors: [{ name: "Ayush", url: "https://ayush-devx.vercel.app/" }],
-  keywords: [
-    "Ayush",
-    "Junior Analyst",
-    "QA Analyst",
-    "Software Testing",
-    "API Testing",
-    "Postman",
-    "SQL",
-    "Fintech",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Machine Learning",
-  ],
-  creator: "Ayush",
-  publisher: "Ayush",
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: "%s, by Ayush" },
+  description,
+  alternates: { canonical: "./" },
+  openGraph: { title, description, url: "./", type: "website" },
+  twitter: { card: "summary_large_image" },
+  authors: [{ name: "Ayush", url: SITE_URL }],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable}`} suppressHydrationWarning>
-      <body
-        className={`${outfit.className} w-screen min-h-screen m-0 p-0 overflow-x-hidden`}
-      >
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+      <body>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
+          <SiteHeader />
           {children}
+          <SiteFooter />
         </ThemeProvider>
-
         <Analytics />
         <SpeedInsights />
       </body>

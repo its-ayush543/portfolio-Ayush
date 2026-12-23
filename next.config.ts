@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors https://www.devrank.app",
+            value: "frame-ancestors 'self'",
           },
           {
             key: "X-Content-Type-Options",

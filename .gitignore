@@ -46,3 +46,7 @@ yarn.lock
 package-lock.json
 pnpm-lock.yaml
 bun.lock
+
+# playwright
+/test-results/
+/playwright-report/
