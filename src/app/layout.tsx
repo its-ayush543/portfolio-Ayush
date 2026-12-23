@@ -16,7 +16,7 @@ const archivo = Archivo({
 
 const title = "Ayush, Junior Analyst testing banking software";
 const description =
-  "Ayush tests banking integrations at FNZ, builds automated tests with Python and Playwright, and makes web apps. Try to break the payment form.";
+  "Ayush tests banking integrations at FNZ, builds automated tests with Python and Playwright, and makes web apps.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

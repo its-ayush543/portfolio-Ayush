@@ -92,3 +92,24 @@ test("unknown pages return a helpful 404", async ({ page }) => {
     "This page doesn’t exist"
   );
 });
+
+test("the double payment demo shows the bug and the fix", async ({ page }) => {
+  await page.goto("/");
+  const result = page.getByTestId("double-pay-result");
+  await expect(result).toContainText("Charged once");
+  await expect(result).toContainText("₹50,000 to ₹48,500");
+  await page.getByRole("button", { name: "Without the rule" }).click();
+  await expect(result).toContainText("Charged twice");
+  await expect(result).toContainText("₹50,000 to ₹47,000");
+  await expect(result).toContainText("My test fails");
+  await page.getByRole("button", { name: "With the rule" }).click();
+  await expect(result).toContainText("My test passes");
+});
+
+test("the sticky menu stays readable over other sections", async ({ page }) => {
+  await page.goto("/");
+  const colour = await page
+    .getByRole("banner")
+    .evaluate((header) => getComputedStyle(header).backgroundColor);
+  expect(colour).toMatch(/^rgb\(/);
+});

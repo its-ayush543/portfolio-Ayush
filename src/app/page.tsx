@@ -9,9 +9,9 @@ import {
   getProject,
 } from "@/app/content";
 import { CopyEmail } from "@/components/copy-email";
+import { DoublePay } from "@/components/double-pay";
 import { ExtractionChart } from "@/components/extraction-chart";
-import { PaymentDemo } from "@/components/payment-demo";
-import { TestMap } from "@/components/test-map";
+import { RunStatus } from "@/components/test-map";
 import { latestRun } from "@/lib/ci";
 
 const testing = getProject("payments-qa-framework")!;
@@ -40,16 +40,16 @@ export default async function Page() {
 
   return (
     <main id="main">
-      <section className="wrap grid items-center gap-x-14 gap-y-10 pb-20 pt-8 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1fr_minmax(0,38rem)] lg:pb-16 lg:pt-6">
-        <div>
-          <h1 className="display text-[clamp(2.6rem,5.4vw,5rem)]">
-            I test banking software. Try to break this form.
+      <section className="grid lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.5fr_1fr]">
+        <div className="flex flex-col justify-center px-5 pb-16 pt-10 sm:px-8 lg:py-16 lg:pl-[max(3rem,calc(50vw-39rem))] lg:pr-14">
+          <h1 className="display text-[clamp(2.75rem,6.3vw,6.25rem)]">
+            <span className="block">I’m Ayush. </span>I test banking software.
           </h1>
-          <p className="mt-6 max-w-[34rem] text-xl leading-normal text-soft">
-            I’m Ayush, a Junior Analyst at FNZ in Gurugram. I check that bank
+          <p className="mt-7 max-w-[36rem] text-xl leading-normal text-soft">
+            I’m a Junior Analyst at FNZ in Gurugram. I check that bank
             integrations work, and I’m moving into test automation.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap gap-3">
             <a className="btn" href={`mailto:${PROFILE.email}`}>
               Email me
             </a>
@@ -58,47 +58,24 @@ export default async function Page() {
             </a>
           </div>
         </div>
-        <div>
-          <PaymentDemo />
-          <p className="mt-4 text-[0.95rem] leading-snug text-soft">
-            A demo with made-up accounts, running in your browser. The rules
-            come from my{" "}
-            <a className="link font-medium" href={testing.github}>
-              payments test project
-            </a>
-            .
+        <div className="flex flex-col justify-center gap-12 bg-ink px-5 py-16 text-ground sm:px-8 lg:gap-16 lg:px-14">
+          <p>
+            <span className="display block text-[clamp(5rem,10vw,9.5rem)] leading-[0.85]">
+              200+
+            </span>
+            <span className="mt-4 block max-w-[24rem] text-xl leading-snug">
+              test cases written or updated at FNZ
+            </span>
           </p>
-        </div>
-      </section>
-
-      <section aria-labelledby="impact" className="bg-ink text-ground">
-        <div className="wrap py-20 lg:py-28">
-          <h2 id="impact" className="sr-only">
-            Results at FNZ
-          </h2>
-          <div className="grid gap-x-16 gap-y-14 lg:grid-cols-[1.35fr_1fr]">
-            <p>
-              <span className="display block text-[clamp(5.5rem,17vw,15rem)] leading-[0.85]">
-                200+
-              </span>
-              <span className="mt-5 block max-w-[30rem] text-2xl leading-snug">
-                test cases written or updated for two bank integrations at FNZ
-              </span>
-            </p>
-            <div className="space-y-10 self-end">
-              <p>
-                <span className="display block text-7xl leading-none">70+</span>
-                <span className="mt-3 block text-xl leading-snug">
-                  defects raised, including post-release issues where data
-                  wasn’t reaching the client
-                </span>
-              </p>
-              <p className="text-xl leading-snug">
-                Recognised as a <strong>QA Quality Ninja</strong> for a smooth
-                move from payments to onboarding.
-              </p>
-            </div>
-          </div>
+          <p>
+            <span className="display block text-[clamp(5rem,10vw,9.5rem)] leading-[0.85]">
+              70+
+            </span>
+            <span className="mt-4 block max-w-[24rem] text-xl leading-snug">
+              defects raised, including issues where data wasn’t reaching the
+              client
+            </span>
+          </p>
         </div>
       </section>
 
@@ -117,9 +94,10 @@ export default async function Page() {
           </p>
         </div>
         <div className="mt-14">
-          <TestMap run={run} />
+          <DoublePay />
         </div>
-        <div className="mt-6">
+        <RunStatus run={run} />
+        <div className="mt-3">
           <Links project={testing} />
         </div>
       </section>

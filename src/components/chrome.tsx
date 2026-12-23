@@ -11,7 +11,7 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-20 bg-ground/95 backdrop-blur">
+    <header className="sticky top-0 z-20 bg-ground">
       <a
         href="#main"
         className="btn absolute left-4 top-2 z-30 -translate-y-24 focus:translate-y-0"

@@ -256,6 +256,7 @@ export const EXPERIENCE = [
           "Test a bank onboarding integration and a GIC issuer integration through system integration and regression testing.",
           "Check APIs with Postman and Insomnia, and the data behind them in SQL Server.",
           "Join weekly client calls on defect triage and requirement reviews.",
+          "Received a QA Quality Ninja appreciation for a smooth move from payments to onboarding.",
           "Building an overlay tool that captures evidence while tests are run.",
         ],
       },

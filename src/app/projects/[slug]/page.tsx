@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECTS, getProject } from "@/app/content";
 import { ExtractionChart } from "@/components/extraction-chart";
+import { PaymentDemo } from "@/components/payment-demo";
 import { TestMap } from "@/components/test-map";
 import { latestRun } from "@/lib/ci";
 
@@ -64,9 +65,25 @@ export default async function ProjectPage({ params }: Props) {
           />
         )}
         {project.evidence === "tests" && (
-          <div className="rounded-2xl bg-panel p-6 sm:p-10">
-            <TestMap run={await latestRun()} />
-          </div>
+          <>
+            <div className="rounded-2xl bg-panel p-6 sm:p-10">
+              <TestMap run={await latestRun()} />
+            </div>
+            <section className="mt-20 grid items-start gap-x-16 gap-y-8 lg:grid-cols-[1fr_minmax(0,40rem)]">
+              <div className="lg:sticky lg:top-28">
+                <h2 className="heading">Try to break it</h2>
+                <p className="mt-5 max-w-[30rem] text-xl leading-normal text-soft">
+                  Pick a bad payment and see which checks run. Then remove the
+                  rules and watch the checks fail.
+                </p>
+                <p className="mt-4 max-w-[30rem] text-soft">
+                  This copy runs in your browser with made-up accounts. It
+                  follows the same rules as the Python service.
+                </p>
+              </div>
+              <PaymentDemo />
+            </section>
+          </>
         )}
         {project.evidence === "chart" && (
           <div className="max-w-[56rem]">

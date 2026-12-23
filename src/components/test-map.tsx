@@ -24,6 +24,21 @@ const LAYERS = [
   },
 ];
 
+export function RunStatus({ run }: { run: CiRun | null }) {
+  if (!run) return null;
+  return (
+    <p className="mt-9">
+      <span className={`font-bold ${run.passed ? "text-pass" : "text-fail"}`}>
+        {run.passed ? "Latest run passed" : "Latest run failed"}
+      </span>{" "}
+      on {run.date}.{" "}
+      <a className="link" href={run.url}>
+        See the run
+      </a>
+    </p>
+  );
+}
+
 export function TestMap({ run }: { run: CiRun | null }) {
   return (
     <div>
@@ -48,19 +63,7 @@ export function TestMap({ run }: { run: CiRun | null }) {
           </div>
         ))}
       </dl>
-      {run && (
-        <p className="mt-9">
-          <span
-            className={`font-bold ${run.passed ? "text-pass" : "text-fail"}`}
-          >
-            {run.passed ? "Latest run passed" : "Latest run failed"}
-          </span>{" "}
-          on {run.date}.{" "}
-          <a className="link" href={run.url}>
-            See the run
-          </a>
-        </p>
-      )}
+      <RunStatus run={run} />
     </div>
   );
 }
