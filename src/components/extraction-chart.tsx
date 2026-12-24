@@ -1,5 +1,11 @@
 "use client";
 
+import { Card } from "@astryxdesign/core/Card";
+import { Collapsible } from "@astryxdesign/core/Collapsible";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@astryxdesign/core/SegmentedControl";
 import { useState } from "react";
 
 /** Fidelity from results/surrogate_experiment_metrics.csv in the ME-Extraction-ModeL repo. */
@@ -25,50 +31,66 @@ const y = (value: number) =>
 const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
 const count = (value: number) => value.toLocaleString("en-GB");
 
+const ROWS = QUERIES.flatMap((value, index) =>
+  NOISE.map((level) => ({
+    id: `${value}-${level}`,
+    questions: count(value),
+    wrong: `${level}%`,
+    large: percent(DATA[level].large[index]),
+    small: percent(DATA[level].small[index]),
+  }))
+);
+const COLUMNS = [
+  { key: "questions", header: "Questions" },
+  { key: "wrong", header: "Wrong answers" },
+  { key: "large", header: "Larger copy" },
+  { key: "small", header: "Smaller copy" },
+] as const;
+
 export function ExtractionChart() {
   const [noise, setNoise] = useState<(typeof NOISE)[number]>(0);
   const [at, setAt] = useState(0);
   const rows = DATA[noise];
 
   return (
-    <div className="rounded-2xl bg-panel p-5 sm:p-8">
+    <Card padding={0} className="min-w-0 p-5 sm:p-8">
       <div className="flex flex-wrap gap-x-10 gap-y-4">
-        <fieldset>
-          <legend className="mb-1.5 text-[0.95rem] font-medium">
+        <div>
+          <p aria-hidden className="mb-2 text-[0.95rem] font-medium">
             Questions asked
-          </legend>
-          <div className="flex gap-2">
+          </p>
+          <SegmentedControl
+            label="Questions asked"
+            value={String(at)}
+            onChange={(value) => setAt(Number(value))}
+          >
             {QUERIES.map((value, index) => (
-              <button
+              <SegmentedControlItem
                 key={value}
-                type="button"
-                className="choice tabular-nums"
-                aria-pressed={at === index}
-                onClick={() => setAt(index)}
-              >
-                {count(value)}
-              </button>
+                value={String(index)}
+                label={count(value)}
+              />
             ))}
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend className="mb-1.5 text-[0.95rem] font-medium">
+          </SegmentedControl>
+        </div>
+        <div>
+          <p aria-hidden className="mb-2 text-[0.95rem] font-medium">
             Wrong answers mixed in
-          </legend>
-          <div className="flex gap-2">
+          </p>
+          <SegmentedControl
+            label="Wrong answers mixed in"
+            value={String(noise)}
+            onChange={(value) => setNoise(Number(value) as typeof noise)}
+          >
             {NOISE.map((value) => (
-              <button
+              <SegmentedControlItem
                 key={value}
-                type="button"
-                className="choice tabular-nums"
-                aria-pressed={noise === value}
-                onClick={() => setNoise(value)}
-              >
-                {value}%
-              </button>
+                value={String(value)}
+                label={`${value}%`}
+              />
             ))}
-          </div>
-        </fieldset>
+          </SegmentedControl>
+        </div>
       </div>
 
       <div aria-live="polite" className="mt-7 flex flex-wrap gap-x-10 gap-y-3">
@@ -117,7 +139,7 @@ export function ExtractionChart() {
               x2={W - PAD.right}
               y1={y(tick)}
               y2={y(tick)}
-              stroke="var(--line)"
+              stroke="var(--color-border)"
             />
             <text
               x={PAD.left - 10}
@@ -146,7 +168,7 @@ export function ExtractionChart() {
           x2={x(at)}
           y1={PAD.top}
           y2={H - PAD.bottom}
-          stroke="var(--control)"
+          stroke="var(--color-border-control)"
         />
         {SERIES.map((series) => (
           <g key={series.id}>
@@ -172,7 +194,7 @@ export function ExtractionChart() {
                 cy={y(value)}
                 r={at === index ? 8 : 5}
                 fill={series.color}
-                stroke="var(--panel)"
+                stroke="var(--color-background-card)"
                 strokeWidth="2"
               />
             ))}
@@ -180,38 +202,36 @@ export function ExtractionChart() {
         ))}
       </svg>
 
-      <details className="mt-5">
-        <summary className="cursor-pointer py-2 font-semibold">
-          All the numbers
-        </summary>
+      <Collapsible
+        className="mt-5"
+        defaultIsOpen={false}
+        trigger={<span className="font-semibold">All the numbers</span>}
+      >
         <div className="overflow-x-auto">
-          <table className="mt-2 w-full min-w-[26rem] text-left tabular-nums">
+          <table className="w-full min-w-[26rem] text-left tabular-nums">
             <thead className="text-[0.95rem] text-soft">
               <tr>
-                <th className="py-1.5 font-medium">Questions</th>
-                <th className="font-medium">Wrong answers</th>
-                <th className="font-medium">Larger copy</th>
-                <th className="font-medium">Smaller copy</th>
+                {COLUMNS.map((column) => (
+                  <th key={column.key} className="py-1.5 font-medium">
+                    {column.header}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
-              {QUERIES.flatMap((value, index) =>
-                NOISE.map((level) => (
-                  <tr
-                    key={`${value}-${level}`}
-                    className="border-t border-line"
-                  >
-                    <td className="py-1.5">{count(value)}</td>
-                    <td>{level}%</td>
-                    <td>{percent(DATA[level].large[index])}</td>
-                    <td>{percent(DATA[level].small[index])}</td>
-                  </tr>
-                ))
-              )}
+              {ROWS.map((row) => (
+                <tr key={row.id} className="border-t border-line">
+                  {COLUMNS.map((column) => (
+                    <td key={column.key} className="py-1.5">
+                      {row[column.key]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
-      </details>
-    </div>
+      </Collapsible>
+    </Card>
   );
 }

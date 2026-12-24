@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@astryxdesign/core/IconButton";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import type { MouseEvent } from "react";
@@ -9,7 +10,7 @@ export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
 
   /** The new theme opens in a circle from the button. */
-  const toggle = (event: MouseEvent<HTMLButtonElement>) => {
+  const toggle = (event: MouseEvent<HTMLElement>) => {
     const next = resolvedTheme === "dark" ? "light" : "dark";
     if (
       !document.startViewTransition ||
@@ -46,14 +47,16 @@ export function ThemeToggle() {
   };
 
   return (
-    <button
-      type="button"
-      aria-label="Switch between light and dark"
-      className="-mr-2.5 grid size-11 place-items-center rounded-lg text-soft transition-colors hover:text-ink"
+    <IconButton
+      label="Switch between light and dark"
+      variant="ghost"
+      icon={
+        <>
+          <Sun aria-hidden className="hidden size-5 dark:block" />
+          <Moon aria-hidden className="size-5 dark:hidden" />
+        </>
+      }
       onClick={toggle}
-    >
-      <Sun aria-hidden className="hidden size-5 dark:block" />
-      <Moon aria-hidden className="size-5 dark:hidden" />
-    </button>
+    />
   );
 }

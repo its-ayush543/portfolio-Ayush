@@ -5,21 +5,19 @@ export default {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      // Every colour comes from the Astryx theme in src/themes/ayush.
       colors: {
-        ground: "var(--ground)",
-        panel: "var(--panel)",
-        field: "var(--field)",
-        ink: "var(--ink)",
-        thumb: "var(--thumb)",
+        ground: "var(--color-background-body)",
+        panel: "var(--color-background-card)",
+        ink: "var(--color-text-primary)",
+        soft: "var(--color-text-secondary)",
+        line: "var(--color-border)",
+        control: "var(--color-border-control)",
+        pass: "var(--color-text-success)",
+        "pass-wash": "var(--color-success-muted)",
+        fail: "var(--color-text-error)",
+        "fail-wash": "var(--color-error-muted)",
         hero: "var(--hero)",
-        soft: "var(--soft)",
-        line: "var(--line)",
-        control: "var(--control)",
-        pass: "var(--pass)",
-        "pass-wash": "var(--pass-wash)",
-        fail: "var(--fail)",
-        "fail-wash": "var(--fail-wash)",
-        series: "var(--series)",
       },
       fontFamily: {
         sans: ["var(--font-archivo)", "Arial", "sans-serif"],

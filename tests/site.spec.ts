@@ -17,6 +17,7 @@ for (const path of pages) {
     }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await page.goto(path);
+      await expect(page.locator('[data-ready="false"]')).toHaveCount(0);
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(
         violations.map((v) => [v.id, v.nodes.map((n) => n.target).slice(0, 4)])
@@ -79,9 +80,9 @@ test("theme choice survives a reload", async ({ page }) => {
 test("the extraction chart answers to its controls", async ({ page }) => {
   await page.goto("/projects/model-extraction-attack");
   await expect(page.getByText("91.0%").first()).toBeVisible();
-  await page.getByRole("button", { name: "20%" }).click();
+  await page.getByRole("radio", { name: "20%" }).click();
   await expect(page.getByText("81.0%").first()).toBeVisible();
-  await page.getByRole("button", { name: "3,000" }).click();
+  await page.getByRole("radio", { name: "3,000" }).click();
   await expect(page.getByText("99.3%").first()).toBeVisible();
 });
 
@@ -96,14 +97,17 @@ test("unknown pages return a helpful 404", async ({ page }) => {
 test("the double payment demo shows the bug and the fix", async ({ page }) => {
   await page.goto("/");
   const result = page.getByTestId("double-pay-result");
+  const verdict = page.getByTestId("double-pay-verdict");
   await expect(result).toContainText("Charged once");
   await expect(result).toContainText("₹50,000 to ₹48,500");
-  await page.getByRole("button", { name: "Without the rule" }).click();
+  await page.getByRole("radio", { name: "Without the rule" }).click();
   await expect(result).toContainText("Charged twice");
   await expect(result).toContainText("₹50,000 to ₹47,000");
-  await expect(result).toContainText("My test fails");
-  await page.getByRole("button", { name: "With the rule" }).click();
-  await expect(result).toContainText("My test passes");
+  await expect(verdict).toContainText(
+    "fails on line 92: expected 409, got 201"
+  );
+  await page.getByRole("radio", { name: "With the rule" }).click();
+  await expect(verdict).toContainText("The test passes");
 });
 
 test("the sticky menu stays readable over other sections", async ({ page }) => {
@@ -163,4 +167,56 @@ test("quick theme clicks always end on the right theme", async ({ page }) => {
   await toggle.focus();
   await page.keyboard.press("Enter");
   await expect(root).toHaveClass(/dark/);
+});
+
+test("screenshots open at full size, and Escape returns to the page", async ({
+  page,
+}) => {
+  await page.goto("/projects/unshuffle");
+  const open = page.getByRole("button", { name: /Enlarge the Unshuffle/ });
+  await open.click();
+  const viewer = page.getByRole("dialog");
+  await expect(viewer.getByRole("img").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+  await expect(open).toBeFocused();
+});
+
+test("the phone menu reaches every section", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "The full menu is always visible on a desktop");
+  await page.goto("/projects/languify");
+  for (const name of ["Work", "Experience", "Skills", "Contact"]) {
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const menu = page.getByRole("dialog");
+    await menu.getByRole("link", { name }).click();
+    await expect(page).toHaveURL(new RegExp(`/#${name.toLowerCase()}$`));
+    await expect(menu).toBeHidden();
+    await expect(page.locator(`#${name.toLowerCase()}`)).toBeInViewport();
+  }
+});
+
+test("the test samples show the code for each part", async ({ page }) => {
+  await page.goto("/projects/payments-qa-framework");
+  await expect(page.getByText("test_duplicate_idempotency_key")).toBeVisible();
+  await page.getByRole("radio", { name: "Database" }).click();
+  await expect(
+    page.getByText("test_total_money_is_conserved_across_payments")
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /See test_data_integrity.py/ })
+  ).toHaveAttribute("href", /#L30-L35$/);
+});
+
+test("a click made before a demo has loaded still counts", async ({ page }) => {
+  // The browser never becomes idle, so only the click can load the demo.
+  await page.addInitScript(() => {
+    window.requestIdleCallback = () => 0;
+  });
+  await page.goto("/projects/payments-qa-framework");
+  await page
+    .getByRole("button", { name: "Pay twice", exact: true })
+    .dispatchEvent("click");
+  await expect(page.getByTestId("result")).toContainText(
+    "Refused: duplicate idempotency key"
+  );
 });

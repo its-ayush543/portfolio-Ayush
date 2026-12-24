@@ -1,5 +1,17 @@
 "use client";
 
+import { Button } from "@astryxdesign/core/Button";
+import { Card } from "@astryxdesign/core/Card";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@astryxdesign/core/SegmentedControl";
+import { Switch } from "@astryxdesign/core/Switch";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import {
+  ToggleButton,
+  ToggleButtonGroup,
+} from "@astryxdesign/core/ToggleButton";
 import { Check as Tick, X } from "lucide-react";
 import { type CSSProperties, type FormEvent, useRef, useState } from "react";
 import {
@@ -71,8 +83,9 @@ function attempt(id: string, broken: boolean): Result {
   return twice ? send(first.bank, draft, "demo", broken) : first;
 }
 
+/** A native select: it opens in the right place in every browser. */
 const field =
-  "mt-1 h-12 w-full rounded-lg border border-control bg-field px-3 text-base text-ink";
+  "mt-1 h-12 w-full rounded-lg border border-control bg-panel px-3 text-base text-ink";
 
 export function PaymentDemo() {
   const [active, setActive] = useState<string | null>("overspend");
@@ -131,28 +144,23 @@ export function PaymentDemo() {
     : `All ${result.checks.length} checks passed`;
 
   return (
-    <section
+    <Card
+      role="region"
       aria-label="Payment form demo"
-      className="overflow-hidden rounded-2xl bg-panel shadow-[0_1px_2px_rgb(0_0_0/0.08),0_24px_60px_-28px_rgb(0_0_0/0.35)]"
+      padding={0}
+      className="min-w-0 overflow-hidden"
     >
       <div className="p-5 sm:p-7">
-        <div
-          role="group"
-          aria-label="Ways to break it"
-          className="flex flex-wrap gap-2"
+        <ToggleButtonGroup
+          label="Ways to break it"
+          className="flex-wrap gap-2"
+          value={active}
+          onChange={(id) => tryIt(id ?? active!)}
         >
           {TRIES.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className="choice"
-              aria-pressed={active === item.id}
-              onClick={() => tryIt(item.id)}
-            >
-              {item.label}
-            </button>
+            <ToggleButton key={item.id} value={item.id} label={item.label} />
           ))}
-        </div>
+        </ToggleButtonGroup>
 
         <form
           onSubmit={pay}
@@ -178,32 +186,39 @@ export function PaymentDemo() {
               </select>
             </label>
           ))}
-          <label className="text-sm font-medium sm:col-span-2">
-            Amount in rupees
-            <input
-              className={field}
-              autoComplete="off"
-              value={draft.amount}
-              onChange={(event) => edit({ amount: event.target.value })}
-            />
-          </label>
-          <label className="text-sm font-medium sm:col-span-2">
-            Method
-            <select
-              className={field}
+          <TextInput
+            label="Amount in rupees"
+            containerClassName="col-span-2 sm:col-span-3"
+            size="lg"
+            width="100%"
+            autoComplete="off"
+            value={draft.amount}
+            onChange={(amount) => edit({ amount })}
+          />
+          <div className="col-span-2 sm:col-span-3">
+            <p aria-hidden className="mb-1 text-sm font-medium">
+              Method
+            </p>
+            <SegmentedControl
+              label="Method"
+              size="lg"
+              layout="fill"
               value={draft.method}
-              onChange={(event) =>
-                edit({ method: event.target.value as Method })
-              }
+              onChange={(method) => edit({ method: method as Method })}
             >
-              <option value="EFT">EFT</option>
-              <option value="RTGS">RTGS</option>
-              <option value="BILL">Bill payment</option>
-            </select>
-          </label>
-          <button type="submit" className="btn col-span-2 self-end">
-            Pay
-          </button>
+              <SegmentedControlItem value="EFT" label="EFT" />
+              <SegmentedControlItem value="RTGS" label="RTGS" />
+              <SegmentedControlItem value="BILL" label="Bill" />
+            </SegmentedControl>
+          </div>
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            width="100%"
+            label="Pay"
+            className="col-span-2 sm:col-span-6"
+          />
         </form>
       </div>
 
@@ -257,25 +272,14 @@ export function PaymentDemo() {
         </ul>
       </div>
 
-      <label className="flex cursor-pointer items-center gap-3 px-5 py-4 sm:px-7">
-        <input
-          type="checkbox"
-          role="switch"
-          className="peer sr-only"
-          checked={broken}
-          onChange={(event) => toggle(event.target.checked)}
+      <div className="px-5 py-5 sm:px-7">
+        <Switch
+          label="Remove the payment rules"
+          description="Watch the tests catch the bugs"
+          value={broken}
+          onChange={toggle}
         />
-        <span
-          aria-hidden
-          className="relative h-7 w-12 shrink-0 rounded-full bg-control outline-offset-2 outline-series transition-colors after:absolute after:left-1 after:top-1 after:size-5 after:rounded-full after:bg-panel after:transition-transform peer-checked:bg-fail peer-checked:after:translate-x-5 peer-focus-visible:outline peer-focus-visible:outline-[3px]"
-        />
-        <span className="leading-snug">
-          <span className="font-semibold">Remove the payment rules</span>
-          <span className="block text-[0.95rem] text-soft">
-            Watch the tests catch the bugs
-          </span>
-        </span>
-      </label>
-    </section>
+      </div>
+    </Card>
   );
 }

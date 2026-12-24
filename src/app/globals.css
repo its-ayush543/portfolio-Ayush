@@ -1,46 +1,29 @@
-@tailwind base;
+@import "@astryxdesign/core/reset.css";
+@import "./astryx.trimmed.css";
+
+@layer tw-preflight {
+  @tailwind base;
+}
 @tailwind components;
 @tailwind utilities;
 
+/* The theme button sets a class on <html>; Astryx picks each colour from color-scheme. */
+.light,
+.light > body > [data-astryx-theme] {
+  color-scheme: light;
+}
+.dark,
+.dark > body > [data-astryx-theme] {
+  color-scheme: dark;
+}
+
+/* A section that is dark in both themes. */
+.night {
+  color-scheme: dark;
+  color: var(--color-text-primary);
+}
+
 @layer base {
-  :root {
-    color-scheme: light;
-    --ground: #f1f3f3;
-    --panel: #ffffff;
-    --field: #f1f3f3;
-    --ink: #15181b;
-    --soft: #50585f;
-    --line: #d5dadb;
-    --control: #7e888e;
-    --pass: #08724a;
-    --pass-wash: #dcf2e7;
-    --fail: #b8301c;
-    --fail-wash: #fbe5e0;
-    --thumb: #ffffff;
-    --hero: #15181b;
-    --series: #2a6fc9;
-    --series-2: #b86a00;
-  }
-
-  .dark {
-    color-scheme: dark;
-    --ground: #111416;
-    --panel: #1b1f22;
-    --field: #111416;
-    --ink: #f0f3f3;
-    --soft: #a7b0b5;
-    --line: #333a3f;
-    --control: #717c83;
-    --pass: #4fdc9b;
-    --pass-wash: #14352a;
-    --fail: #ff8b78;
-    --fail-wash: #43211c;
-    --thumb: #3d5a4c;
-    --hero: #14352a;
-    --series: #5b9df0;
-    --series-2: #c98500;
-  }
-
   html {
     scroll-padding-top: 5.5rem;
   }
@@ -66,24 +49,19 @@
   }
 
   ::selection {
-    background: var(--ink);
-    color: var(--ground);
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--series);
-    outline-offset: 3px;
-    border-radius: 4px;
+    background: var(--color-background-inverted);
+    color: var(--color-background-body);
   }
 }
 
 @layer components {
   /* The double-payment test sits on the deep green of a passing result. */
   .dark .demo {
-    --panel: #14241d;
-    --line: #2a3d34;
-    --control: #73837b;
-    --soft: #a7b3ae;
+    --chosen: #3d5a4c;
+    --color-background-card: #14241d;
+    --color-border: #2a3d34;
+    --color-border-control: #73837b;
+    --color-text-secondary: #a7b3ae;
   }
 
   .wrap {
@@ -101,21 +79,22 @@
     @apply display text-[clamp(2rem,4.4vw,3.75rem)];
   }
 
-  .link {
-    @apply font-semibold underline decoration-control decoration-2 underline-offset-4 transition-colors hover:decoration-ink;
+  .lead {
+    @apply text-xl leading-normal text-soft;
   }
+}
 
-  .btn {
-    @apply inline-flex min-h-12 items-center justify-center rounded-lg bg-ink px-5 font-semibold text-ground transition-opacity hover:opacity-85;
+/* Keeps both labels whole on the smallest phones. */
+@media (max-width: 24rem) {
+  .demo .astryx-segmented-control-item {
+    padding-inline: 0.25rem;
+    font-size: 0.8125rem;
   }
+}
 
-  .btn-quiet {
-    @apply inline-flex min-h-12 items-center justify-center rounded-lg border border-control px-5 font-semibold text-ink transition-colors hover:border-ink;
-  }
-
-  .choice {
-    @apply min-h-11 rounded-lg border border-control px-3.5 text-[0.95rem] font-medium transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-ground;
-  }
+/* The line a failing test stops on. */
+.test-fails {
+  --color-accent-muted: var(--color-error-muted);
 }
 
 /* Each test result lands in turn, the way a runner prints them. */

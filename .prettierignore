@@ -29,3 +29,6 @@ public
 # Specific files (add more as needed):
 logs
 *.log
+src/app/astryx.trimmed.css
+src/astryx-themes.ts
+src/themes/ayush/ayush.*

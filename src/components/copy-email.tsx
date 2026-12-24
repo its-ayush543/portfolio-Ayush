@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@astryxdesign/core/Button";
 import { useState } from "react";
 
 export function CopyEmail({ email }: { email: string }) {
@@ -16,8 +17,8 @@ export function CopyEmail({ email }: { email: string }) {
   };
 
   return (
-    <button type="button" className="btn-quiet min-w-36" onClick={copy}>
+    <Button size="lg" label={message} className="min-w-40" onClick={copy}>
       <span aria-live="polite">{message}</span>
-    </button>
+    </Button>
   );
 }

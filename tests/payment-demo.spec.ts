@@ -2,6 +2,9 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/projects/payments-qa-framework");
+  await expect(
+    page.locator("[data-ready=true] [data-testid=result]")
+  ).toBeAttached();
 });
 
 const refusals = [

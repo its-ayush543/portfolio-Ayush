@@ -1,10 +1,11 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { ThemeProvider } from "next-themes";
 import { Archivo } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
+import { Providers } from "@/components/providers";
 import { SITE_URL } from "@/lib/site";
+import "./layers.css";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -32,18 +33,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={archivo.variable}
+      data-astryx-theme="ayush"
+      suppressHydrationWarning
+    >
       <body>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <Providers>
           <SiteHeader />
           {children}
           <SiteFooter />
-        </ThemeProvider>
+        </Providers>
         <Analytics />
         <SpeedInsights />
       </body>

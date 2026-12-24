@@ -1,0 +1,2 @@
+/* Loaded first: sets which styles win. Tailwind utilities stay outside, so they win over all of these. */
+@layer reset, tw-preflight, astryx-base, astryx-theme;
