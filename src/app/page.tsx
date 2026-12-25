@@ -17,6 +17,7 @@ import { latestRun } from "@/lib/ci";
 
 const testing = getProject("payments-qa-framework")!;
 const unshuffle = getProject("unshuffle")!;
+const julley = getProject("julley")!;
 const extraction = getProject("model-extraction-attack")!;
 const interview = getProject("interview-edge")!;
 const languify = getProject("languify")!;
@@ -134,6 +135,31 @@ export default async function Page() {
             imageClassName="max-h-[21rem] object-cover object-top"
           />
         </div>
+      </section>
+
+      <section
+        aria-labelledby="julley"
+        className="wrap grid items-center gap-x-16 gap-y-10 pt-24 lg:grid-cols-[1.3fr_1fr] lg:pt-32"
+      >
+        <div className="lg:order-last">
+          <Heading level={2} id="julley" className="heading">
+            Side quest: riding through Spiti in a browser
+          </Heading>
+          <p className="mt-6 lead">
+            I made this game for fun, to try my hand at vibe coding. AI wrote
+            the code. I rode it at every stage and sent back what felt wrong.
+          </p>
+          <div className="mt-6">
+            <Links project={julley} />
+          </div>
+        </div>
+        <Screenshot
+          name="Julley"
+          image={julley.image!}
+          sizes="(min-width: 640px) 36rem, 100vw"
+          className="max-w-[36rem]"
+          imageClassName="aspect-[16/10] object-cover"
+        />
       </section>
 
       <section

@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import { DATA } from "@/app/data";
 import interviewEdge from "@/assets/interviewEdge.jpg";
+import julley from "@/assets/julley.webp";
 import languify from "@/assets/languify.png";
 import unshuffle from "@/assets/unshuffle-playlists.webp";
 
@@ -23,7 +24,8 @@ export interface Project {
   read: string;
   /** Short fact for the share image. */
   highlight: string;
-  github: string;
+  /** Left out when the code is private. */
+  github?: string;
   stack: string[];
   image?: { src: StaticImageData; alt: string };
   evidence?: "tests" | "chart";
@@ -116,6 +118,53 @@ export const PROJECTS: Project[] = [
         heading: "Limits",
         body: [
           "A first run of 686 songs takes about 3 minutes. All users share one free AI key, so a very large library can take longer.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "julley",
+    name: "Julley",
+    summary:
+      "A browser game that rides the real road from Kaza to Batal in Spiti. A side quest I did for fun, to try vibe coding.",
+    live: {
+      label: "Ride it (needs a PC)",
+      href: "https://julley-ride.vercel.app/",
+    },
+    read: "How the side quest went",
+    highlight: "A side quest in vibe coding",
+    stack: ["Claude Code", "TypeScript", "Three.js", "Vite"],
+    image: {
+      src: julley,
+      alt: "Riding across Chicham Bridge in Julley, between rows of prayer flags, at 35 km/h and 4,025 metres above sea level",
+    },
+    story: [
+      {
+        heading: "The side quest",
+        body: [
+          "This one was just for fun. I wanted to try vibe coding, and a motorcycle ride through Spiti seemed like a good way to find out how far it could go.",
+          "AI wrote the code. I decided what the game should be, rode it at every stage and said what felt wrong.",
+        ],
+      },
+      {
+        heading: "What I sent back",
+        body: [
+          "The first version steered itself too much, so automatic steering is now off unless you turn it on.",
+          "Later the bike leaned into bends like a MotoGP racer. I asked for everyday road riding, so now it stays nearly upright and the handlebars turn instead.",
+          "The ride also used to stop between stretches of road. Now short clips, filmed inside the game, join them together.",
+        ],
+      },
+      {
+        heading: "How real it is",
+        body: [
+          "The road comes from OpenStreetMap and the mountains from satellite height data. There are eight stretches, past Key Monastery and Chicham Bridge and over Kunzum La.",
+          "Not everything is measured. The bends are a little wider so you can ride them, the gorge under Chicham Bridge was shaped by hand, and distances between stretches are shortened.",
+        ],
+      },
+      {
+        heading: "Limits",
+        body: [
+          "It needs a PC with a keyboard, so it won’t run on a phone. And it’s a game, so please don’t plan a real trip with it.",
         ],
       },
     ],

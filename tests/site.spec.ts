@@ -5,6 +5,7 @@ const pages = [
   "/",
   "/projects/payments-qa-framework",
   "/projects/unshuffle",
+  "/projects/julley",
   "/projects/model-extraction-attack",
   "/projects/interview-edge",
   "/projects/languify",

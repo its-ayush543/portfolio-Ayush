@@ -76,12 +76,14 @@ export default async function ProjectPage({ params }: Props) {
             href={project.live.href}
           />
         )}
-        <Button
-          size="lg"
-          variant={project.live ? "secondary" : "primary"}
-          label="View the code"
-          href={project.github}
-        />
+        {project.github && (
+          <Button
+            size="lg"
+            variant={project.live ? "secondary" : "primary"}
+            label="View the code"
+            href={project.github}
+          />
+        )}
       </div>
       <p className="mt-6 max-w-[44rem] text-soft">
         Built with {project.stack.join(", ")}
