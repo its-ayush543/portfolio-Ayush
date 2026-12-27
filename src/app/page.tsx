@@ -138,31 +138,6 @@ export default async function Page() {
       </section>
 
       <section
-        aria-labelledby="julley"
-        className="wrap grid items-center gap-x-16 gap-y-10 pt-24 lg:grid-cols-[1.3fr_1fr] lg:pt-32"
-      >
-        <div className="lg:order-last">
-          <Heading level={2} id="julley" className="heading">
-            Side quest: riding through Spiti in a browser
-          </Heading>
-          <p className="mt-6 lead">
-            I made this game for fun, to try my hand at vibe coding. AI wrote
-            the code. I rode it at every stage and sent back what felt wrong.
-          </p>
-          <div className="mt-6">
-            <Links project={julley} />
-          </div>
-        </div>
-        <Screenshot
-          name="Julley"
-          image={julley.image!}
-          sizes="(min-width: 640px) 36rem, 100vw"
-          className="max-w-[36rem]"
-          imageClassName="aspect-[16/10] object-cover"
-        />
-      </section>
-
-      <section
         aria-labelledby="extraction"
         className="wrap grid items-start gap-x-16 gap-y-10 py-24 lg:grid-cols-[1fr_1.3fr] lg:py-32"
       >
@@ -181,12 +156,37 @@ export default async function Page() {
         <ExtractionChart />
       </section>
 
+      <section
+        aria-labelledby="interview"
+        className="wrap grid items-center gap-x-16 gap-y-10 pb-24 lg:grid-cols-[1.3fr_1fr] lg:pb-32"
+      >
+        <div className="lg:order-last">
+          <Heading level={2} id="interview" className="heading">
+            InterviewEdge runs mock interviews out loud
+          </Heading>
+          <p className="mt-6 lead">
+            Pick a role, level and tech stack, then answer in a voice call. You
+            get a score and written feedback in five areas.
+          </p>
+          <div className="mt-6">
+            <Links project={interview} />
+          </div>
+        </div>
+        <Screenshot
+          name="InterviewEdge"
+          image={interview.image!}
+          sizes="(min-width: 640px) 41rem, 100vw"
+          className="max-w-[41rem]"
+          imageClassName="max-h-[21rem] object-cover object-top"
+        />
+      </section>
+
       <section aria-labelledby="more" className="wrap pb-24 lg:pb-32">
         <Heading level={2} id="more" className="heading">
           More things I’ve built
         </Heading>
         <div className="mt-12 grid max-w-[62rem] items-start gap-x-12 gap-y-14 sm:grid-cols-2">
-          {[interview, languify].map((project) => (
+          {[julley, languify].map((project) => (
             <article key={project.slug}>
               <Screenshot
                 name={project.name}
@@ -195,7 +195,9 @@ export default async function Page() {
                 imageClassName="aspect-[2/1] object-cover object-top"
               />
               <Heading level={3} className="mt-6 text-2xl font-bold">
-                {project.name}
+                {project === julley
+                  ? `Side quest: ${project.name}`
+                  : project.name}
               </Heading>
               <p className="mb-2 mt-2 max-w-[36rem] text-soft">
                 {project.summary}
